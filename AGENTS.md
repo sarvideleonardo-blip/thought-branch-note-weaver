@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## noXcuro rules
+- AI calls live in src/lib/noxcuro.functions.ts via @lovable.dev/ai-gateway (openai/gpt-6.1-terra, allowed by workspace retention policy).
+- Corrections are applied server-side by applySafeCorrections (word-level only, edit-distance bounded) so the model can never add, drop or reorder words.
+- History and personal dictionary are stored in browser localStorage (src/lib/store.ts); no accounts yet.

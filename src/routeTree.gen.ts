@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConstelacionRouteImport } from './routes/constelacion'
+import { Route as DestiladorRouteImport } from './routes/destilador'
+import { Route as DiccionarioRouteImport } from './routes/diccionario'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConstelacionRoute = ConstelacionRouteImport.update({
+  id: '/constelacion',
+  path: '/constelacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestiladorRoute = DestiladorRouteImport.update({
+  id: '/destilador',
+  path: '/destilador',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiccionarioRoute = DiccionarioRouteImport.update({
+  id: '/diccionario',
+  path: '/diccionario',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/constelacion': typeof ConstelacionRoute
+  '/destilador': typeof DestiladorRoute
+  '/diccionario': typeof DiccionarioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/constelacion': typeof ConstelacionRoute
+  '/destilador': typeof DestiladorRoute
+  '/diccionario': typeof DiccionarioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/constelacion': typeof ConstelacionRoute
+  '/destilador': typeof DestiladorRoute
+  '/diccionario': typeof DiccionarioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/constelacion' | '/destilador' | '/diccionario'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/constelacion' | '/destilador' | '/diccionario'
+  id: '__root__' | '/' | '/constelacion' | '/destilador' | '/diccionario'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConstelacionRoute: typeof ConstelacionRoute
+  DestiladorRoute: typeof DestiladorRoute
+  DiccionarioRoute: typeof DiccionarioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/constelacion': {
+      id: '/constelacion'
+      path: '/constelacion'
+      fullPath: '/constelacion'
+      preLoaderRoute: typeof ConstelacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destilador': {
+      id: '/destilador'
+      path: '/destilador'
+      fullPath: '/destilador'
+      preLoaderRoute: typeof DestiladorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diccionario': {
+      id: '/diccionario'
+      path: '/diccionario'
+      fullPath: '/diccionario'
+      preLoaderRoute: typeof DiccionarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConstelacionRoute: ConstelacionRoute,
+  DestiladorRoute: DestiladorRoute,
+  DiccionarioRoute: DiccionarioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
